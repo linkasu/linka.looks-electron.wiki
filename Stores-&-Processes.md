@@ -37,7 +37,7 @@
 
 Импортирует уже упомянутый выше frontend-CardService, ipcRenderer и класс Metric, внутри которого содержатся методы для общения с хостом https://metric.linka.su.
 
-#### мутации
+#### mutations
 В соответствии с парадигмой vuex - мутации это просто сеттеры без лишней логики. 
 Небольшой нюанс в том, что некоторые мутации, хоть и не делают ничего со своими аргументами, еще запускают side-effect-ы: dispatch события в сервис метрик или в основной процесс.
 
@@ -52,4 +52,10 @@
 - interface_outputLine
 
 Мутация `button_timeout` - отправляет сообщение через основной процесс в TobiiProcess и обновляет в нем timeout.
+
+На [нескольких полях](https://github.com/linkasu/linka.looks-electron/blob/main/src/store/index.ts#L10-L30) висит отслеживание изменений через vuex plugin. Их обновленные значения сохраняются в аналог localStorage, которое у электрона называется [electron-store](https://www.npmjs.com/package/electron-store).
+
+Значения из electron-store читаются и перетирают исходный слепок state-а при инициализации хранилища, когда приложение запускается. 
+
+#### actions
 
