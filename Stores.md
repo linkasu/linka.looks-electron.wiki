@@ -38,8 +38,18 @@
 Импортирует уже упомянутый выше frontend-CardService, ipcRenderer и класс Metric, внутри которого содержатся методы для общения с хостом https://metric.linka.su.
 
 #### мутации
-В соответствии с парадигмой vuex - мутации это просто сеттеры без лишней логики.
-Исключение сделано только для изменений, которые отслеживаются в метриках. Такие мутации
+В соответствии с парадигмой vuex - мутации это просто сеттеры без лишней логики. 
+Небольшой нюанс в том, что некоторые мутации, хоть и не делают ничего со своими аргументами, еще запускают side-effect-ы: dispatch события в сервис метрик или в основной процесс.
 
+Мутации, которые регистрируют событие для метрики методом `Metric.registerEvent` 
+- ui_exitButton
+- button_enabled
+- button_eyeSelect
+- button_eyeActivation
+- button_joystickActivation
+- button_keyboardActivation
+- button_clickSound
+- interface_outputLine
 
+Мутация `button_timeout` - отправляет сообщение через основной процесс в TobiiProcess и обновляет в нем timeout.
 
